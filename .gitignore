@@ -1,0 +1,20 @@
+# R
+.Rhistory
+.RData
+.Rproj.user/
+# Large or temporary intermediates
+results/**/*.rds
+*.log
+*.tmp
+# OS / editors
+.DS_Store
+*~
+# Snakemake
+.snakemake/
+logs/
+benchmarks/
+# Created by tools inside the containers (Snakemake runs Singularity with the repository as $HOME)
+.cache/
+.config/
+.fontconfig/
+.local/

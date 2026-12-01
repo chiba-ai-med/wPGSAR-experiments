@@ -1,0 +1,31 @@
+{
+  "provenance": {
+    "container": {
+      "runtime": "singularity",
+      "runtime_version": "3.8.6",
+      "image": "rocker/tidyverse@sha256:595cc85b8e8a59a23e224a241ea4289bf607d8e0d15e5a91490da684b7fdeacc"
+    },
+    "in_pinned_image": true,
+    "r_version": "R version 4.5.3 (2026-03-11)",
+    "experiments_commit": "e058b4d58321bf7ba31d0e21eb33d49e6f5c7ff0",
+    "experiments_code_dirty": true
+  },
+  "condition": {
+    "id": "rho090",
+    "rho": 0.9
+  },
+  "lambda": 0.5,
+  "iterations": [1, 2, 3, 5],
+  "seeds": [1, 30],
+  "n_seeds": 30,
+  "n_genes": 260,
+  "n_samples": 30,
+  "group_sizes": {
+    "none background": 200,
+    "TF1 hidden": 20,
+    "TF1 known": 10,
+    "TF2 hidden": 20,
+    "TF2 known": 10
+  },
+  "max_abs_error_S1_vs_B0_cor": 1.66533453693773e-16
+}

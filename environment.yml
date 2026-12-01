@@ -1,0 +1,17 @@
+# Workflow driver only: Snakemake and Singularity.
+#
+# R is NOT taken from the host. Every computation runs inside the container
+# image referenced by digest in config/pins.env (see workflow/common.smk).
+#
+#   conda env create -f environment.yml
+#   conda activate snakemake
+#   bash scripts/01_poc.sh
+name: snakemake
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.12
+  - snakemake=8.10.0
+  - singularity=3.8.6
+  - graphviz

@@ -1,0 +1,47 @@
+{
+  "description": "workflow/01_poc.smk: first proof of concept of wPGSA2 on synthetic data. Question: compared with one weighted correlation to the known targets (n_iter = 1), does iterating the network update (n_iter = 3) rank hidden targets better without pulling in targets of the other TF? Everything below was fixed before the first run.",
+  "wpgsa2": {
+    "lambda": 0.5,
+    "iterations": [1, 2, 3, 5],
+    "primary_comparison": {"reference": 1, "test": 3},
+    "trend_only": [2, 5]
+  },
+  "positive_control": {
+    "tolerance": 1e-10,
+    "n_samples": 30,
+    "noisy_case": {"seed": 1, "noise_sd": 1.0},
+    "meaning": "2 TFs, 12 genes, 30 samples. Per TF: 2 known targets (one activated, one repressed, unequal weights) in A0, 2 hidden targets (one activated, one repressed) not in A0; 4 genes regulated by neither TF. The noiseless case has closed-form values; the noisy case repeats the matrix / loop / correlation comparisons on generic numbers."
+  },
+  "simulation": {
+    "n_samples": 30,
+    "n_known_per_tf": 10,
+    "n_hidden_per_tf": 20,
+    "n_background": 200,
+    "repressed_fraction": 0.5,
+    "effect_size": 1.0,
+    "noise_sd": 2.0,
+    "known_weight": 1.0,
+    "seeds": {"first": 1, "last": 30},
+    "conditions": [
+      {"id": "rho000", "rho": 0.0},
+      {"id": "rho050", "rho": 0.5},
+      {"id": "rho090", "rho": 0.9}
+    ],
+    "meaning": "x[g, ] = sign_g * effect_size * a_t + noise_sd * eps for a target g of TF t, and noise_sd * eps for a background gene. The target sets of TF1 and TF2 are disjoint. a1 = u1, a2 = rho * u1 + sqrt(1 - rho^2) * u2 with u1, u2, eps i.i.d. N(0, 1) drawn from set.seed(seed) in this order, so a seed gives the same u1, u2, eps and the same known / hidden mask in every condition. rho is the population correlation; the realised sample correlation is recorded."
+  },
+  "evaluation": {
+    "candidates": "all genes except the known targets of the evaluated TF",
+    "positives": "hidden targets of the evaluated TF",
+    "confusable_negatives": "targets (known and hidden) of the other TF only",
+    "ranking_score": "abs(S)",
+    "direction_score": "sign(S), scored on the hidden targets of the evaluated TF; S == 0 counts as wrong",
+    "primary_metric": "auprc",
+    "top_k": "number of hidden targets of the evaluated TF",
+    "ties": "AUPRC: precision and recall are evaluated once per distinct score (tied genes enter together). Top-K: a tie group that straddles rank K contributes its expected count under a uniformly random order. Both are invariant to the order of genes.",
+    "aggregation": "metrics are averaged over the TFs within a seed; the paired difference (n_iter = k) - (n_iter = 1) is taken within a seed and summarised over seeds per condition"
+  },
+  "decision": {
+    "rule": "per condition and metric, the 3-vs-1 difference is called 'better' or 'worse' only if the two-sided 95% t interval of the mean paired difference excludes 0, otherwise 'no clear difference'. Higher is better for auprc, sign_accuracy and topk_hidden; lower is better for topk_other. n_iter = 2 and 5 are shown for the trend and never used for the call.",
+    "confidence_level": 0.95
+  }
+}
