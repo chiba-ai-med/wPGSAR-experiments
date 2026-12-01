@@ -1,0 +1,58 @@
+case,check,max_abs_error,tolerance,pass,detail
+small noiseless n = (30; 30),1 condition 1 (n = 30) E: matrix vs explicit sums,                 0,             1e-10,TRUE,
+small noiseless n = (30; 30),2 condition 1 cor() gene by gene vs matrix-product correlation,2.2204460492503131e-16,             1e-10,TRUE,
+small noiseless n = (30; 30),3 condition 1 X_c %*% t(E_c) / (n_c - 1) vs C of tf_assign(),2.2204460492503131e-16,             1e-10,TRUE,
+small noiseless n = (30; 30),1 condition 2 (n = 30) E: matrix vs explicit sums,                 0,             1e-10,TRUE,
+small noiseless n = (30; 30),2 condition 2 cor() gene by gene vs matrix-product correlation,2.2204460492503131e-16,             1e-10,TRUE,
+small noiseless n = (30; 30),3 condition 2 X_c %*% t(E_c) / (n_c - 1) vs C of tf_assign(),2.2204460492503131e-16,             1e-10,TRUE,
+small noiseless n = (30; 30),4 S vs mean of the per-condition correlations,                 0,             1e-10,TRUE,
+small noiseless n = (30; 30),5 coefficient: S vs lm() with one TF at a time,6.6613381477509392e-16,             1e-10,TRUE,
+small noiseless n = (30; 30),5 loss: |D| (1 - S^2) vs weighted residual sum of squares of lm(),8.8817841970012543e-16,             1e-10,TRUE,
+small noiseless n = (30; 30),5 assignment (with ties): argmax |S| vs smallest weighted RSS,                 0,             1e-10,TRUE,bg -> TF1=TF2; flip -> TF1; neg -> TF1; t2 -> TF2; tie -> TF1=TF2
+small noiseless n = (30; 30),5 coefficient of the chosen TF is the signed S,6.6613381477509392e-16,             1e-10,TRUE,
+small noiseless n = (30; 30),6 per-condition correlations of `flip` vs hand-computed (0.6; +0.7) and (0.6; -0.7),2.2204460492503131e-16,             1e-10,TRUE,
+small noiseless n = (30; 30),6 S vs hand-computed,2.2204460492503131e-16,             1e-10,TRUE,
+small noiseless n = (30; 30),6 loss of `flip` vs hand-computed (1.28; 2),2.2204460492503131e-16,             1e-10,TRUE,
+small noiseless n = (30; 30),6 `flip` goes to TF1 with coefficient +0.6 (mean of absolute correlations would choose TF2); `neg` keeps a negative coefficient; `t2` goes to TF2,                 0,             1e-10,TRUE,mean of absolute correlations of flip = (0.600; 0.700)
+small noiseless n = (30; 30),6 ties are flagged for `tie` and `bg` only,                 0,             1e-10,TRUE,
+small noiseless n = (30; 45),1 condition 1 (n = 30) E: matrix vs explicit sums,                 0,             1e-10,TRUE,
+small noiseless n = (30; 45),2 condition 1 cor() gene by gene vs matrix-product correlation,2.2204460492503131e-16,             1e-10,TRUE,
+small noiseless n = (30; 45),3 condition 1 X_c %*% t(E_c) / (n_c - 1) vs C of tf_assign(),2.2204460492503131e-16,             1e-10,TRUE,
+small noiseless n = (30; 45),1 condition 2 (n = 45) E: matrix vs explicit sums,3.6140072416175264e-20,             1e-10,TRUE,
+small noiseless n = (30; 45),2 condition 2 cor() gene by gene vs matrix-product correlation,1.1102230246251565e-16,             1e-10,TRUE,
+small noiseless n = (30; 45),3 condition 2 X_c %*% t(E_c) / (n_c - 1) vs C of tf_assign(),6.6613381477509392e-16,             1e-10,TRUE,
+small noiseless n = (30; 45),4 S vs mean of the per-condition correlations,                 0,             1e-10,TRUE,
+small noiseless n = (30; 45),5 coefficient: S vs lm() with one TF at a time,2.2204460492503131e-16,             1e-10,TRUE,
+small noiseless n = (30; 45),5 loss: |D| (1 - S^2) vs weighted residual sum of squares of lm(),4.4408920985006262e-16,             1e-10,TRUE,
+small noiseless n = (30; 45),5 assignment (with ties): argmax |S| vs smallest weighted RSS,                 0,             1e-10,TRUE,bg -> TF1=TF2; flip -> TF1; neg -> TF1; t2 -> TF2; tie -> TF1=TF2
+small noiseless n = (30; 45),5 coefficient of the chosen TF is the signed S,1.1102230246251565e-16,             1e-10,TRUE,
+small noiseless n = (30; 45),6 per-condition correlations of `flip` vs hand-computed (0.6; +0.7) and (0.6; -0.7),2.2204460492503131e-16,             1e-10,TRUE,
+small noiseless n = (30; 45),6 S vs hand-computed,1.1102230246251565e-16,             1e-10,TRUE,
+small noiseless n = (30; 45),6 loss of `flip` vs hand-computed (1.28; 2),2.2204460492503131e-16,             1e-10,TRUE,
+small noiseless n = (30; 45),6 `flip` goes to TF1 with coefficient +0.6 (mean of absolute correlations would choose TF2); `neg` keeps a negative coefficient; `t2` goes to TF2,                 0,             1e-10,TRUE,mean of absolute correlations of flip = (0.600; 0.700)
+small noiseless n = (30; 45),6 ties are flagged for `tie` and `bg` only,                 0,             1e-10,TRUE,
+small noisy n = (30; 45),1 condition 1 (n = 30) E: matrix vs explicit sums,2.2204460492503131e-16,             1e-10,TRUE,
+small noisy n = (30; 45),2 condition 1 cor() gene by gene vs matrix-product correlation,2.2204460492503131e-16,             1e-10,TRUE,
+small noisy n = (30; 45),3 condition 1 X_c %*% t(E_c) / (n_c - 1) vs C of tf_assign(),2.2204460492503131e-16,             1e-10,TRUE,
+small noisy n = (30; 45),1 condition 2 (n = 45) E: matrix vs explicit sums,4.4408920985006262e-16,             1e-10,TRUE,
+small noisy n = (30; 45),2 condition 2 cor() gene by gene vs matrix-product correlation,1.1102230246251565e-16,             1e-10,TRUE,
+small noisy n = (30; 45),3 condition 2 X_c %*% t(E_c) / (n_c - 1) vs C of tf_assign(),2.2204460492503131e-16,             1e-10,TRUE,
+small noisy n = (30; 45),4 S vs mean of the per-condition correlations,                 0,             1e-10,TRUE,
+small noisy n = (30; 45),5 coefficient: S vs lm() with one TF at a time,3.3306690738754696e-16,             1e-10,TRUE,
+small noisy n = (30; 45),5 loss: |D| (1 - S^2) vs weighted residual sum of squares of lm(),3.3306690738754696e-16,             1e-10,TRUE,
+small noisy n = (30; 45),5 assignment (with ties): argmax |S| vs smallest weighted RSS,                 0,             1e-10,TRUE,bg -> TF2; flip -> TF1; neg -> TF1; t2 -> TF2; tie -> TF2
+small noisy n = (30; 45),5 coefficient of the chosen TF is the signed S,3.3306690738754696e-16,             1e-10,TRUE,
+generator,7 simulate_condition() with all genes active vs simulate_tf_expression() of 02,                 0,             1e-10,TRUE,
+generator,7 a single condition: S is C and the assignment is argmax |C| of 02,                 0,             1e-10,TRUE,
+selection rule,8 R_c (hence J) is unchanged when the expression of all candidate genes is replaced,                 0,             1e-10,TRUE,
+selection rule,8 ties in J are all kept,                 0,             1e-10,TRUE,
+scenario shared,9 population correlation matrices (base and 6 candidates) are positive definite,                 0,             1e-10,TRUE,smallest eigenvalues 0.1371 0.1371 0.1371 0.1371 0.1371 0.1371 0.1371
+scenario shared,9 population J of the 15 condition sets,                 0,             1e-10,TRUE,min 0.5000 (1 set: add4+add5); max 0.8000
+scenario shared,10 condition-dependent targets: number per TF; hidden only; half activated,                 0,             1e-10,TRUE,0 unstable targets
+scenario identical,9 population correlation matrices (base and 6 candidates) are positive definite,                 0,             1e-10,TRUE,smallest eigenvalues 0.1371 0.1371 0.1371 0.1371 0.1371 0.1371 0.1371
+scenario identical,9 population J of the 15 condition sets,                 0,             1e-10,TRUE,min 0.8000 (15 sets tied: all tied); max 0.8000
+scenario identical,10 condition-dependent targets: number per TF; hidden only; half activated,                 0,             1e-10,TRUE,0 unstable targets
+scenario unstable,9 population correlation matrices (base and 6 candidates) are positive definite,                 0,             1e-10,TRUE,smallest eigenvalues 0.1371 0.1371 0.1371 0.1371 0.1371 0.1371 0.1371
+scenario unstable,9 population J of the 15 condition sets,                 0,             1e-10,TRUE,min 0.5000 (1 set: add4+add5); max 0.8000
+scenario unstable,10 condition-dependent targets: number per TF; hidden only; half activated,                 0,             1e-10,TRUE,12 unstable targets
+scenario unstable,10 loss of regulation: only unstable targets change; a lost target is pure noise; all other genes are identical,                 0,             1e-10,TRUE,4 of 12 unstable targets lost with p_loss = 0.5

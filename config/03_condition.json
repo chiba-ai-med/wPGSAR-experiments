@@ -1,0 +1,96 @@
+{
+  "description": "workflow/03_condition.smk: third proof of concept on synthetic data. Question: using only the TF activities estimated from the known targets, can we choose the experimental conditions that help to tell apart TFs whose targets are easily confused? Same measurement budget for every method: the base condition plus 2 of 6 candidate conditions (90 samples). No iteration, no ridge. Everything below was fixed before the first run. The gain of about 2 pairs seen in an earlier informal experiment (where the helpful conditions were given by construction) is not a success criterion.",
+  "method": {
+    "model": "For condition c: X_c candidate genes x samples, E_c TF x samples estimated from the known targets only (tf_assign() of 02), both standardized within the condition. Shared-coefficient regression over a set D of conditions: minimize over W the sum over c in D of ||X_c - W E_c||_F^2 / (n_c - 1), each row of W having at most one non-zero entry. Exact solution: S = mean over c in D of X_c %*% t(E_c) / (n_c - 1); gene g goes to argmax_t abs(S[g, t]) with coefficient S[g, t] (signed); loss of (g, t) = |D| * (1 - S[g, t]^2).",
+    "note": "the signed correlations are averaged over conditions and the absolute value is taken afterwards; this is not the mean of the absolute correlations",
+    "candidate_genes": "fixed once per seed: the K genes with the largest max_t abs(cor(g, E_t)) in the evaluation data of the base condition. Every condition set assigns a TF to these same K genes.",
+    "selection_rule": "J(D) = max over TF pairs t < u of abs(mean over c in D of R_c[t, u]), R_c the correlation matrix of the estimated activities in condition c. The set D = {base, a, b} with the smallest J is chosen. J uses neither the expression of candidate genes, nor the latent activities, nor any target label.",
+    "tie_tolerance": 1e-9,
+    "ties": "assignment: TFs within tie_tolerance of the maximum share the gene equally (expected credit). Selection: all sets within tie_tolerance of the minimum J are tied and the method's result is the mean over the tied sets (a uniformly random choice in expectation); evaluation results are never used to break a tie."
+  },
+  "positive_control": {
+    "tolerance": 1e-10,
+    "small_example": "2 TFs, 2 conditions, 4 known targets and 5 candidates. Activities a1 = p, a2 = q are orthogonal in both conditions. Candidate `flip` = 0.6 p + 0.7 q + r in condition 1 and 0.6 p - 0.7 q + r in condition 2: cor with TF1 is +0.6 in both, cor with TF2 is +0.7 then -0.7, so S = (0.6, 0) and the shared coefficient is +0.6 on TF1 (loss 1.28 vs 2), whereas the mean of absolute correlations (0.6, 0.7) would choose TF2. Also a TF2 target, a repressed TF1 target, an exact tie between the TFs and a background gene. Repeated with unequal sample sizes (30 and 45) and with noise.",
+    "sample_sizes": [[30, 30], [30, 45]],
+    "noisy_case": {"seed": 1, "noise_sd": 1.0}
+  },
+  "simulation": {
+    "n_tf": 3,
+    "n_samples_per_condition": 30,
+    "n_known_per_tf": 10,
+    "n_hidden_per_tf": 20,
+    "n_background": 200,
+    "repressed_fraction": 0.5,
+    "effect_size": 1.0,
+    "noise_sd": 2.0,
+    "known_weight": 1.0,
+    "top_k": 30,
+    "n_added_conditions": 2,
+    "pilot": {"n_samples_per_condition": 30, "meaning": "one pilot data set for the base condition and one for each of the 6 candidate conditions (7 x 30 = 210 samples), independent of the evaluation data and drawn from the same population correlation. Only the known targets of the pilots are used (to estimate R_c). These samples are in addition to the 90 evaluation samples and are not used for the assignment."},
+    "seeds": {"first": 1, "last": 100},
+    "data_seed": "set.seed(1000000 + 100 * seed + d): d = 0 base evaluation, 1 base pilot, 1 + j evaluation of candidate j, 7 + j pilot of candidate j (j = 1..6); loss of regulation in the unstable scenario: set.seed(2000000 + 100 * seed + j). The same data seeds are used in every scenario.",
+    "base": {"rho12": 0.8, "rho13": 0.2, "rho23": 0.5},
+    "scenarios": [
+      {
+        "id": "shared", "role": "primary",
+        "meaning": "all targets shared by all conditions; the 6 candidates are the 6 relabelings of the TFs of the asymmetric structure (0.8, 0.2, 0.5), so that the strongly correlated pair differs between conditions. The condition ids carry no information used by the code.",
+        "unstable_per_tf": 0,
+        "candidates": [
+          {"id": "add1", "rho12": 0.8, "rho13": 0.2, "rho23": 0.5, "p_loss": 0},
+          {"id": "add2", "rho12": 0.8, "rho13": 0.5, "rho23": 0.2, "p_loss": 0},
+          {"id": "add3", "rho12": 0.2, "rho13": 0.8, "rho23": 0.5, "p_loss": 0},
+          {"id": "add4", "rho12": 0.5, "rho13": 0.8, "rho23": 0.2, "p_loss": 0},
+          {"id": "add5", "rho12": 0.2, "rho13": 0.5, "rho23": 0.8, "p_loss": 0},
+          {"id": "add6", "rho12": 0.5, "rho13": 0.2, "rho23": 0.8, "p_loss": 0}
+        ]
+      },
+      {
+        "id": "identical", "role": "negative_control",
+        "meaning": "negative control: all 6 candidates have the population correlation of the base condition. No condition set is better than another, so selecting by the estimated J must not beat the random choice; a consistent win would indicate data sharing or selection bias.",
+        "unstable_per_tf": 0,
+        "candidates": [
+          {"id": "add1", "rho12": 0.8, "rho13": 0.2, "rho23": 0.5, "p_loss": 0},
+          {"id": "add2", "rho12": 0.8, "rho13": 0.2, "rho23": 0.5, "p_loss": 0},
+          {"id": "add3", "rho12": 0.8, "rho13": 0.2, "rho23": 0.5, "p_loss": 0},
+          {"id": "add4", "rho12": 0.8, "rho13": 0.2, "rho23": 0.5, "p_loss": 0},
+          {"id": "add5", "rho12": 0.8, "rho13": 0.2, "rho23": 0.5, "p_loss": 0},
+          {"id": "add6", "rho12": 0.8, "rho13": 0.2, "rho23": 0.5, "p_loss": 0}
+        ]
+      },
+      {
+        "id": "unstable", "role": "sensitivity",
+        "meaning": "sensitivity: as `shared`, but 4 of the 20 hidden targets of every TF (2 activated, 2 repressed) are condition dependent. They are regulated in the base condition; in each added condition each of them loses its regulation independently with the fixed probability p_loss of that condition (the same loss pattern in the pilot and the evaluation data of a condition). Known targets stay stable. The stable / unstable labels are used for scoring only, and the K candidate genes are not re-selected.",
+        "unstable_per_tf": 4,
+        "candidates": [
+          {"id": "add1", "rho12": 0.8, "rho13": 0.2, "rho23": 0.5, "p_loss": 0.5},
+          {"id": "add2", "rho12": 0.8, "rho13": 0.5, "rho23": 0.2, "p_loss": 0.5},
+          {"id": "add3", "rho12": 0.2, "rho13": 0.8, "rho23": 0.5, "p_loss": 0.5},
+          {"id": "add4", "rho12": 0.5, "rho13": 0.8, "rho23": 0.2, "p_loss": 0.5},
+          {"id": "add5", "rho12": 0.2, "rho13": 0.5, "rho23": 0.8, "p_loss": 0.5},
+          {"id": "add6", "rho12": 0.5, "rho13": 0.2, "rho23": 0.8, "p_loss": 0.5}
+        ]
+      }
+    ]
+  },
+  "evaluation": {
+    "methods": {
+      "base_only": "the base condition alone, 30 samples (reference value, different budget)",
+      "random_mean": "base + 2 added conditions chosen at random: mean of the result over all 15 pairs (baseline of the primary comparison)",
+      "estimated_J": "base + the 2 added conditions with the smallest J estimated from the pilots (proposed)",
+      "true_J": "base + the 2 added conditions with the smallest J computed from the population correlations (diagnostic of the estimation error in the selection; not an upper bound of the assignment accuracy)"
+    },
+    "primary_metric": "number of correct TF-target pairs among the K = 30 fixed candidate genes (hidden target assigned to its true TF)",
+    "primary_comparison": {"test": "estimated_J", "reference": "random_mean", "scenario": "shared"},
+    "other_comparisons": [
+      {"test": "true_J", "reference": "random_mean"},
+      {"test": "estimated_J", "reference": "true_J"},
+      {"test": "random_mean", "reference": "base_only"},
+      {"test": "estimated_J", "reference": "base_only"}
+    ],
+    "checks": "in every seed the number of background genes among the K candidates is the same for all 15 pairs and all methods, and the categories sum to K"
+  },
+  "decision": {
+    "rule": "a paired difference (per seed) is called 'better' or 'worse' only if the two-sided 95% t interval of its mean excludes 0, otherwise 'no clear difference'. Only the primary comparison answers the question. Reading of the outcome, fixed in advance: (a) if 90 samples beat 30 but estimated_J does not beat random_mean, the value of selecting conditions is not shown; (b) if true_J beats random_mean but estimated_J does not, the estimation of the correlations from the pilots may be the problem; (c) if true_J does not beat random_mean either, the criterion (largest pairwise correlation) may not correspond to the number of correct assignments.",
+    "confidence_level": 0.95
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "provenance": {
+    "container": {
+      "runtime": "singularity",
+      "runtime_version": "3.8.6",
+      "image": "rocker/tidyverse@sha256:595cc85b8e8a59a23e224a241ea4289bf607d8e0d15e5a91490da684b7fdeacc"
+    },
+    "in_pinned_image": true,
+    "r_version": "R version 4.5.3 (2026-03-11)",
+    "experiments_commit": "cce47b4331f0e1d0fd07767baee89cf375cd0741",
+    "experiments_code_dirty": true
+  },
+  "scenario": {
+    "id": "shared",
+    "role": "primary",
+    "unstable_per_tf": 0
+  },
+  "seeds": [1, 100],
+  "n_seeds": 100,
+  "k": 30,
+  "n_genes": 290,
+  "n_candidate_genes": 260,
+  "evaluation_samples": {
+    "base_only": 30,
+    "with_added_conditions": 90
+  },
+  "pilot_samples": {
+    "per_condition": 30,
+    "conditions": 7,
+    "total": 210
+  },
+  "population_J": {
+    "add1+add2": 0.8,
+    "add1+add3": 0.6,
+    "add1+add4": 0.7,
+    "add1+add5": 0.6,
+    "add1+add6": 0.7,
+    "add2+add3": 0.6,
+    "add2+add4": 0.7,
+    "add2+add5": 0.6,
+    "add2+add6": 0.7,
+    "add3+add4": 0.6,
+    "add3+add5": 0.6,
+    "add3+add6": 0.6,
+    "add4+add5": 0.5,
+    "add4+add6": 0.6,
+    "add5+add6": 0.7
+  },
+  "sets_with_smallest_population_J": "add4+add5",
+  "consistency_max_abs": {
+    "sum_to_k": 0,
+    "background_equal": 0,
+    "selection_ties": 0
+  }
+}

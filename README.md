@@ -25,13 +25,24 @@ TF); the numbers of the two are not comparable. `tf_assign()` is in
 
 Result: `results/tables/02_assign_summary.md`, report `docs/02_assign_report.md`.
 
+## 03_condition: choosing conditions from estimated TF activities (synthetic data only)
+
+Question: using only the TF activities estimated from the known targets, can
+the experimental conditions that help to tell apart confusable TFs be chosen?
+Base condition plus 2 of 6 candidate conditions (90 samples for every method);
+shared-coefficient assignment of 30 fixed candidate genes; conditions chosen
+from independent pilots by the largest mean pairwise activity correlation.
+`shared_assign()` and `condition_J()` are in `R/condition_select.R`.
+
+Result: `results/tables/03_condition_summary.md`, report `docs/03_condition_report.md`.
+
 ## Layout
 
 ```
 config/      pins.env (container image digest), NN_*.json (all run conditions, fixed before the run)
 R/           wpgsa2.R (wPGSA2), wpgsa2_naive.R (independent for-loop reference), metrics.R,
              positive_control.R, simulate.R, summarize.R, figures.R, report.R, common.R (01);
-             tf_assign.R, assign_*.R (02)
+             tf_assign.R, assign_*.R (02); condition_*.R (03)
 workflow/    one Snakefile per stage (NN_*.smk), common.smk
 scripts/     thin wrappers around the workflows
 docs/        NN_*_report.md (PoC reports, Japanese, self-contained)
@@ -55,6 +66,7 @@ conda activate snakemake
 bash scripts/01_poc.sh -n             # dry run
 bash scripts/01_poc.sh                # positive control -> simulation -> tables, figures, summary (~1 min after the image pull)
 bash scripts/02_assign.sh             # same for the second PoC; reads (never writes) results/raw/01_poc
+bash scripts/03_condition.sh          # same for the third PoC
 ```
 
 In each workflow the simulation starts only after its positive control
