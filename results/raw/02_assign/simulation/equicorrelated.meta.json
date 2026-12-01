@@ -1,0 +1,40 @@
+{
+  "provenance": {
+    "container": {
+      "runtime": "singularity",
+      "runtime_version": "3.8.6",
+      "image": "rocker/tidyverse@sha256:595cc85b8e8a59a23e224a241ea4289bf607d8e0d15e5a91490da684b7fdeacc"
+    },
+    "in_pinned_image": true,
+    "r_version": "R version 4.5.3 (2026-03-11)",
+    "experiments_commit": "3a9a06fcfdf35696606d99147d89ccb70358d702",
+    "experiments_code_dirty": true
+  },
+  "condition": {
+    "id": "equicorrelated",
+    "rho12": 0.5,
+    "rho13": 0.5,
+    "rho23": 0.5,
+    "role": "secondary"
+  },
+  "population_correlation": {
+    "1": [1, 0.5, 0.5],
+    "2": [0.5, 1, 0.5],
+    "3": [0.5, 0.5, 1]
+  },
+  "population_condition_number": 4,
+  "seeds": [1, 100],
+  "n_seeds": 100,
+  "k": [15, 30, 60],
+  "n_genes": 290,
+  "n_samples": 30,
+  "n_candidates": 260,
+  "n_hidden": 60,
+  "n_background": 200,
+  "consistency_max_abs": {
+    "sum_to_k": 0,
+    "repair_vs_metric": 0,
+    "background_equal": 0
+  },
+  "n_seeds_with_ties": 0
+}

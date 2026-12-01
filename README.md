@@ -13,15 +13,28 @@ update rule; it is not part of the package and no real data are used.
 
 Result: `results/tables/01_poc_summary.md` (written by the workflow).
 
+## 02_assign: correlation selects, multiple regression assigns (synthetic data only)
+
+Question: when candidate genes are selected by their marginal correlation with
+the TF activities and the TF of each selected gene is decided by the
+standardized multiple regression on all TF activities, are there more correct
+TF–target pairs among the same number of reported candidates? No iteration.
+This is a different task from 01 (assign a gene to one TF vs rank genes per
+TF); the numbers of the two are not comparable. `tf_assign()` is in
+`R/tf_assign.R`.
+
+Result: `results/tables/02_assign_summary.md`, report `docs/02_assign_report.md`.
+
 ## Layout
 
 ```
-config/      pins.env (container image digest), 01_poc.json (all run conditions, fixed before the run)
+config/      pins.env (container image digest), NN_*.json (all run conditions, fixed before the run)
 R/           wpgsa2.R (wPGSA2), wpgsa2_naive.R (independent for-loop reference), metrics.R,
-             positive_control.R, simulate.R, summarize.R, figures.R, report.R, common.R
+             positive_control.R, simulate.R, summarize.R, figures.R, report.R, common.R (01);
+             tf_assign.R, assign_*.R (02)
 workflow/    one Snakefile per stage (NN_*.smk), common.smk
 scripts/     thin wrappers around the workflows
-docs/        01_poc_report.md (PoC report, Japanese, self-contained)
+docs/        NN_*_report.md (PoC reports, Japanese, self-contained)
 results/     raw/ (per-run output), summary/ (derived CSV), tables/ (derived Markdown), figures/
 ```
 
@@ -41,7 +54,8 @@ conda env create -f environment.yml   # Snakemake 8.10.0 + Singularity 3.8.6
 conda activate snakemake
 bash scripts/01_poc.sh -n             # dry run
 bash scripts/01_poc.sh                # positive control -> simulation -> tables, figures, summary (~1 min after the image pull)
+bash scripts/02_assign.sh             # same for the second PoC; reads (never writes) results/raw/01_poc
 ```
 
-The simulation starts only after the positive control
-(`results/raw/01_poc/positive_control/checks.csv`) has passed.
+In each workflow the simulation starts only after its positive control
+(`results/raw/NN_*/positive_control/checks.csv`) has passed.

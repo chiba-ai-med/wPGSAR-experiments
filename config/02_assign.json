@@ -1,0 +1,58 @@
+{
+  "description": "workflow/02_assign.smk: second proof of concept on synthetic data, no iteration. Question: when candidate genes are selected by marginal correlation with the TF activities and the TF of each selected gene is decided by the standardized multiple regression on all TF activities, are there more correct TF-target pairs among the same number of reported candidates? This is a different task from 01_poc (ranking genes per TF): here every candidate gene is assigned to at most one TF and K pairs are reported over all TFs. Everything below was fixed before the first run.",
+  "method": {
+    "definition": "Z: genes standardized over samples. A0: known network, rows divided by their absolute sums. E = row z-score of A0 %*% Z (known targets only). Candidates: every expressed gene that is registered to no TF (hidden targets and background; genes without a column in A0 included). C = E %*% t(Zcand) / (n - 1); RE = E %*% t(E) / (n - 1); B = solve(RE, C).",
+    "methods": {
+      "correlation": {"rank": "max_t abs(C[t, g])", "assign": "argmax_t abs(C[t, g])"},
+      "regression": {"rank": "max_t abs(B[t, g])", "assign": "argmax_t abs(B[t, g])"},
+      "two_stage": {"rank": "max_t abs(C[t, g])", "assign": "argmax_t abs(B[t, g])"}
+    },
+    "singular": "if RE is numerically singular the function stops with an error; no ridge or other substitute is applied",
+    "tie_tolerance": 1e-9,
+    "ties": "assignment: TFs within tie_tolerance of the maximum are tied and share the gene equally (expected credit); selection: genes with exactly the same score that straddle rank K enter with their expected weight, as in R/metrics.R of 01_poc. The number of ties is recorded; none is expected with continuous noise."
+  },
+  "positive_control": {
+    "tolerance": 1e-10,
+    "n_samples": 30,
+    "two_tf": {
+      "rho": 0.6,
+      "noisy_case": {"seed": 1, "noise_sd": 1.0},
+      "meaning": "2 TFs, 12 genes: per TF 2 known targets (activated, repressed; unequal weights), 2 hidden targets (activated, repressed); 4 background genes, two of them exactly orthogonal to both activities (exact ties) and two generic. Activities have correlation exactly 0.6."
+    },
+    "two_tf_simulation_scale": {"rho": 0.8, "seeds": {"first": 1, "last": 5}, "meaning": "the generator of the main simulation restricted to 2 TFs: correlation-only and two-stage must give identical counts"},
+    "three_tf_swap": {"meaning": "3 TFs, noiseless. a2 and a3 are orthogonal, a1 = 0.9 * (a2 + a3) / sqrt(2) + sqrt(0.19) * r. The candidate x = 0.8 * a2 + 0.6 * a3 has C = (0.891, 0.8, 0.6) and B = (0, 0.8, 0.6): argmax abs(C) is TF1, argmax abs(B) is TF2. Demonstrates that the implementation can change an assignment; not evidence of an improvement."},
+    "generator_vs_01": "the generator of this workflow with 2 TFs and the settings of config/01_poc.json must reproduce the committed n_iter = 1 AUPRC of results/raw/01_poc/simulation for every seed and condition"
+  },
+  "simulation": {
+    "n_tf": 3,
+    "n_samples": 30,
+    "n_known_per_tf": 10,
+    "n_hidden_per_tf": 20,
+    "n_background": 200,
+    "repressed_fraction": 0.5,
+    "effect_size": 1.0,
+    "noise_sd": 2.0,
+    "known_weight": 1.0,
+    "seeds": {"first": 1, "last": 100},
+    "conditions": [
+      {"id": "independent", "rho12": 0.0, "rho13": 0.0, "rho23": 0.0, "role": "secondary"},
+      {"id": "equicorrelated", "rho12": 0.5, "rho13": 0.5, "rho23": 0.5, "role": "secondary"},
+      {"id": "asymmetric", "rho12": 0.8, "rho13": 0.2, "rho23": 0.5, "role": "primary"}
+    ],
+    "meaning": "01_poc model extended to 3 TFs with disjoint target sets. x[g, ] = sign_g * effect_size * a_t + noise_sd * eps for a target g of TF t, noise_sd * eps for a background gene. a = L %*% u with L the lower Cholesky factor of the population correlation matrix; u (TF by TF) and then eps are drawn from set.seed(seed), so a seed gives the same u, eps and mask in every condition. The analysis never receives the latent activities: RE is computed from E, which is estimated from the known targets."
+  },
+  "evaluation": {
+    "candidates": "all genes registered to no TF: the hidden targets of all TFs and the background genes (260); known targets are used only to estimate E",
+    "reported_pairs": {"primary": 30, "trend_only": [15, 60]},
+    "categories": ["correct: hidden target assigned to its true TF", "wrong_tf: hidden target assigned to another TF", "background: background gene selected"],
+    "primary_metric": "number of correct pairs among the K reported pairs",
+    "primary_comparison": {"test": "two_stage", "reference": "correlation", "condition": "asymmetric", "k": 30},
+    "other_comparisons": [{"test": "two_stage", "reference": "regression"}, {"test": "regression", "reference": "correlation"}],
+    "repair": "on the genes selected by correlation (identical for correlation-only and two-stage): fixed = wrong under C and correct under B; broken = correct under C and wrong under B. fixed - broken must equal the difference of the primary metric, and the background counts of the two methods must be equal, in every seed.",
+    "not_comparable": "the per-TF AUPRC of 01_poc and the counts of this workflow measure different tasks and are never compared"
+  },
+  "decision": {
+    "rule": "a paired difference (per seed) is called 'better' or 'worse' only if the two-sided 95% t interval of its mean excludes 0, otherwise 'no clear difference'. Only the primary comparison (asymmetric, K = 30, two_stage vs correlation) answers the question; the other conditions, K and comparisons are reported for context.",
+    "confidence_level": 0.95
+  }
+}

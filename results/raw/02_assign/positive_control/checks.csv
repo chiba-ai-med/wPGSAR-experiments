@@ -1,0 +1,104 @@
+case,check,max_abs_error,tolerance,pass,detail
+2 TF noiseless,1 E: matrix vs loop,                 0,             1e-10,TRUE,
+2 TF noiseless,2 C: matrix vs cor() gene by gene,2.2204460492503131e-16,             1e-10,TRUE,
+2 TF noiseless,3 RE: matrix vs cor(t(E)),2.2204460492503131e-16,             1e-10,TRUE,
+2 TF noiseless,3 RE: condition number vs eigenvalue ratio,2.2204460492503121e-16,             1e-10,TRUE,condition number 4
+2 TF noiseless,4 B: matrix vs lm() gene by gene,4.4408920985006262e-16,             1e-10,TRUE,
+2 TF noiseless,5 identity B1^2 - B2^2 = (C1^2 - C2^2) / (1 - rho^2),8.8817841970012523e-16,             1e-10,TRUE,rho = RE[1;2] = 0.6
+2 TF noiseless,5 non-tied candidates: correlation and regression choose the same TF,                 0,             1e-10,TRUE,8 candidates; 2 tied within 1e-09; 0 disagreements among the others
+2 TF noiseless,6 K = 4: counts of correlation-only and two-stage are identical,                 0,             1e-10,TRUE,correlation 4/0/0; regression 4/0/0; two_stage 4/0/0
+2 TF noiseless,6 K = 4: categories sum to K; fixed - broken = metric difference; equal background,                 0,             1e-10,TRUE,
+2 TF noiseless,6 K = 4: correlation-only counts vs topk_expected() of 01_poc,                 0,             1e-10,TRUE,
+2 TF noiseless,7 known-only columns; shuffled genes; constant / unmatched genes; empty TF: same C and B; gene without column is a candidate,1.1102230246251565e-16,             1e-10,TRUE,dropped and candidates recorded correctly: TRUE
+2 TF noisy,1 E: matrix vs loop,4.4408920985006262e-16,             1e-10,TRUE,
+2 TF noisy,2 C: matrix vs cor() gene by gene,1.1102230246251565e-16,             1e-10,TRUE,
+2 TF noisy,3 RE: matrix vs cor(t(E)),1.1102230246251565e-16,             1e-10,TRUE,
+2 TF noisy,3 RE: condition number vs eigenvalue ratio,1.9191569102696157e-16,             1e-10,TRUE,condition number 2.31398
+2 TF noisy,4 B: matrix vs lm() gene by gene,3.3306690738754696e-16,             1e-10,TRUE,
+2 TF noisy,5 identity B1^2 - B2^2 = (C1^2 - C2^2) / (1 - rho^2),4.4408920985006262e-16,             1e-10,TRUE,rho = RE[1;2] = 0.396496
+2 TF noisy,5 non-tied candidates: correlation and regression choose the same TF,                 0,             1e-10,TRUE,8 candidates; 0 tied within 1e-09; 0 disagreements among the others
+2 TF noisy,6 K = 4: counts of correlation-only and two-stage are identical,                 0,             1e-10,TRUE,correlation 3/0/1; regression 4/0/0; two_stage 3/0/1
+2 TF noisy,6 K = 4: categories sum to K; fixed - broken = metric difference; equal background,                 0,             1e-10,TRUE,
+2 TF noisy,6 K = 4: correlation-only counts vs topk_expected() of 01_poc,                 0,             1e-10,TRUE,
+2 TF noisy,7 known-only columns; shuffled genes; constant / unmatched genes; empty TF: same C and B; gene without column is a candidate,                 0,             1e-10,TRUE,dropped and candidates recorded correctly: TRUE
+2 TF noiseless,8 E vs hand-computed (the standardized activities),2.2204460492503131e-16,             1e-10,TRUE,
+2 TF noiseless,8 C of the hidden targets vs hand-computed,2.2204460492503131e-16,             1e-10,TRUE,
+2 TF noiseless,8 RE[1;2] vs hand-computed rho and condition number vs (1 + rho) / (1 - rho),1.7763568394002505e-15,             1e-10,TRUE,RE[1;2] = 0.6; condition number = 4
+2 TF noiseless,8 B of the hidden targets vs hand-computed,3.5527136788005001e-16,             1e-10,TRUE,
+2 TF noiseless,8 background genes orthogonal to both activities: C = B = 0,2.3927220358300783e-17,             1e-10,TRUE,
+2 TF noiseless,8 ties within rounding error are flagged as ties (orthogonal background) and nothing else is,                 0,             1e-10,TRUE,
+2 TF noiseless,8 all 4 hidden targets reported with the correct TF by the three methods,                 0,             1e-10,TRUE,
+2 TF noisy,9 singular RE (duplicated TF) stops with an explicit error; no ridge,                 0,             1e-10,TRUE,RE is singular (condition number 1.35e+17): the standardized multiple regression cannot be solved. No ridge is applied.
+2 TF simulation scale; seed 1,1 E: matrix vs loop,1.1102230246251565e-15,             1e-10,TRUE,
+2 TF simulation scale; seed 1,2 C: matrix vs cor() gene by gene,2.2204460492503131e-16,             1e-10,TRUE,
+2 TF simulation scale; seed 1,3 RE: matrix vs cor(t(E)),2.2204460492503131e-16,             1e-10,TRUE,
+2 TF simulation scale; seed 1,3 RE: condition number vs eigenvalue ratio,3.3041793327999867e-16,             1e-10,TRUE,condition number 5.37609
+2 TF simulation scale; seed 1,4 B: matrix vs lm() gene by gene,6.6613381477509392e-16,             1e-10,TRUE,
+2 TF simulation scale; seed 1,5 identity B1^2 - B2^2 = (C1^2 - C2^2) / (1 - rho^2),4.4408920985006262e-16,             1e-10,TRUE,rho = RE[1;2] = 0.686328
+2 TF simulation scale; seed 1,5 non-tied candidates: correlation and regression choose the same TF,                 0,             1e-10,TRUE,240 candidates; 0 tied within 1e-09; 0 disagreements among the others
+2 TF simulation scale; seed 1,6 K = 15: counts of correlation-only and two-stage are identical,                 0,             1e-10,TRUE,correlation 7/0/8; regression  4/ 0/11; two_stage 7/0/8
+2 TF simulation scale; seed 1,6 K = 15: categories sum to K; fixed - broken = metric difference; equal background,                 0,             1e-10,TRUE,
+2 TF simulation scale; seed 1,6 K = 15: correlation-only counts vs topk_expected() of 01_poc,                 0,             1e-10,TRUE,
+2 TF simulation scale; seed 1,6 K = 30: counts of correlation-only and two-stage are identical,                 0,             1e-10,TRUE,correlation  9/ 2/19; regression  7/ 2/21; two_stage  9/ 2/19
+2 TF simulation scale; seed 1,6 K = 30: categories sum to K; fixed - broken = metric difference; equal background,                 0,             1e-10,TRUE,
+2 TF simulation scale; seed 1,6 K = 30: correlation-only counts vs topk_expected() of 01_poc,                 0,             1e-10,TRUE,
+2 TF simulation scale; seed 1,6 K = 60: counts of correlation-only and two-stage are identical,                 0,             1e-10,TRUE,correlation 17/ 7/36; regression 13/ 3/44; two_stage 17/ 7/36
+2 TF simulation scale; seed 1,6 K = 60: categories sum to K; fixed - broken = metric difference; equal background,                 0,             1e-10,TRUE,
+2 TF simulation scale; seed 1,6 K = 60: correlation-only counts vs topk_expected() of 01_poc,                 0,             1e-10,TRUE,
+2 TF simulation scale; seed 2,5 identity B1^2 - B2^2 = (C1^2 - C2^2) / (1 - rho^2),3.8857805861880479e-16,             1e-10,TRUE,rho = RE[1;2] = 0.556008
+2 TF simulation scale; seed 2,5 non-tied candidates: correlation and regression choose the same TF,                 0,             1e-10,TRUE,240 candidates; 0 tied within 1e-09; 0 disagreements among the others
+2 TF simulation scale; seed 2,6 K = 15: counts of correlation-only and two-stage are identical,                 0,             1e-10,TRUE,correlation 9/4/2; regression 6/3/6; two_stage 9/4/2
+2 TF simulation scale; seed 2,6 K = 15: categories sum to K; fixed - broken = metric difference; equal background,                 0,             1e-10,TRUE,
+2 TF simulation scale; seed 2,6 K = 15: correlation-only counts vs topk_expected() of 01_poc,                 0,             1e-10,TRUE,
+2 TF simulation scale; seed 2,6 K = 30: counts of correlation-only and two-stage are identical,                 0,             1e-10,TRUE,correlation 19/ 6/ 5; regression 12/ 4/14; two_stage 19/ 6/ 5
+2 TF simulation scale; seed 2,6 K = 30: categories sum to K; fixed - broken = metric difference; equal background,                 0,             1e-10,TRUE,
+2 TF simulation scale; seed 2,6 K = 30: correlation-only counts vs topk_expected() of 01_poc,                 0,             1e-10,TRUE,
+2 TF simulation scale; seed 2,6 K = 60: counts of correlation-only and two-stage are identical,                 0,             1e-10,TRUE,correlation 23/ 9/28; regression 18/ 7/35; two_stage 23/ 9/28
+2 TF simulation scale; seed 2,6 K = 60: categories sum to K; fixed - broken = metric difference; equal background,                 0,             1e-10,TRUE,
+2 TF simulation scale; seed 2,6 K = 60: correlation-only counts vs topk_expected() of 01_poc,                 0,             1e-10,TRUE,
+2 TF simulation scale; seed 3,5 identity B1^2 - B2^2 = (C1^2 - C2^2) / (1 - rho^2),1.1102230246251565e-16,             1e-10,TRUE,rho = RE[1;2] = 0.490724
+2 TF simulation scale; seed 3,5 non-tied candidates: correlation and regression choose the same TF,                 0,             1e-10,TRUE,240 candidates; 0 tied within 1e-09; 0 disagreements among the others
+2 TF simulation scale; seed 3,6 K = 15: counts of correlation-only and two-stage are identical,                 0,             1e-10,TRUE,correlation 5/3/7; regression 6/2/7; two_stage 5/3/7
+2 TF simulation scale; seed 3,6 K = 15: categories sum to K; fixed - broken = metric difference; equal background,                 0,             1e-10,TRUE,
+2 TF simulation scale; seed 3,6 K = 15: correlation-only counts vs topk_expected() of 01_poc,                 0,             1e-10,TRUE,
+2 TF simulation scale; seed 3,6 K = 30: counts of correlation-only and two-stage are identical,                 0,             1e-10,TRUE,correlation 12/ 6/12; regression 11/ 4/15; two_stage 12/ 6/12
+2 TF simulation scale; seed 3,6 K = 30: categories sum to K; fixed - broken = metric difference; equal background,                 0,             1e-10,TRUE,
+2 TF simulation scale; seed 3,6 K = 30: correlation-only counts vs topk_expected() of 01_poc,                 0,             1e-10,TRUE,
+2 TF simulation scale; seed 3,6 K = 60: counts of correlation-only and two-stage are identical,                 0,             1e-10,TRUE,correlation 18/ 8/34; regression 18/ 5/37; two_stage 18/ 8/34
+2 TF simulation scale; seed 3,6 K = 60: categories sum to K; fixed - broken = metric difference; equal background,                 0,             1e-10,TRUE,
+2 TF simulation scale; seed 3,6 K = 60: correlation-only counts vs topk_expected() of 01_poc,                 0,             1e-10,TRUE,
+2 TF simulation scale; seed 4,5 identity B1^2 - B2^2 = (C1^2 - C2^2) / (1 - rho^2),1.6653345369377348e-16,             1e-10,TRUE,rho = RE[1;2] = 0.313774
+2 TF simulation scale; seed 4,5 non-tied candidates: correlation and regression choose the same TF,                 0,             1e-10,TRUE,240 candidates; 0 tied within 1e-09; 0 disagreements among the others
+2 TF simulation scale; seed 4,6 K = 15: counts of correlation-only and two-stage are identical,                 0,             1e-10,TRUE,correlation 6/4/5; regression 5/4/6; two_stage 6/4/5
+2 TF simulation scale; seed 4,6 K = 15: categories sum to K; fixed - broken = metric difference; equal background,                 0,             1e-10,TRUE,
+2 TF simulation scale; seed 4,6 K = 15: correlation-only counts vs topk_expected() of 01_poc,                 0,             1e-10,TRUE,
+2 TF simulation scale; seed 4,6 K = 30: counts of correlation-only and two-stage are identical,                 0,             1e-10,TRUE,correlation  8/ 7/15; regression  8/ 5/17; two_stage  8/ 7/15
+2 TF simulation scale; seed 4,6 K = 30: categories sum to K; fixed - broken = metric difference; equal background,                 0,             1e-10,TRUE,
+2 TF simulation scale; seed 4,6 K = 30: correlation-only counts vs topk_expected() of 01_poc,                 0,             1e-10,TRUE,
+2 TF simulation scale; seed 4,6 K = 60: counts of correlation-only and two-stage are identical,                 0,             1e-10,TRUE,correlation 13/11/36; regression 11/ 7/42; two_stage 13/11/36
+2 TF simulation scale; seed 4,6 K = 60: categories sum to K; fixed - broken = metric difference; equal background,                 0,             1e-10,TRUE,
+2 TF simulation scale; seed 4,6 K = 60: correlation-only counts vs topk_expected() of 01_poc,                 0,             1e-10,TRUE,
+2 TF simulation scale; seed 5,5 identity B1^2 - B2^2 = (C1^2 - C2^2) / (1 - rho^2),2.4980018054066022e-16,             1e-10,TRUE,rho = RE[1;2] = 0.643145
+2 TF simulation scale; seed 5,5 non-tied candidates: correlation and regression choose the same TF,                 0,             1e-10,TRUE,240 candidates; 0 tied within 1e-09; 0 disagreements among the others
+2 TF simulation scale; seed 5,6 K = 15: counts of correlation-only and two-stage are identical,                 0,             1e-10,TRUE,correlation 10/ 3/ 2; regression  3/ 2/10; two_stage 10/ 3/ 2
+2 TF simulation scale; seed 5,6 K = 15: categories sum to K; fixed - broken = metric difference; equal background,                 0,             1e-10,TRUE,
+2 TF simulation scale; seed 5,6 K = 15: correlation-only counts vs topk_expected() of 01_poc,                 0,             1e-10,TRUE,
+2 TF simulation scale; seed 5,6 K = 30: counts of correlation-only and two-stage are identical,                 0,             1e-10,TRUE,correlation 15/ 6/ 9; regression  6/ 3/21; two_stage 15/ 6/ 9
+2 TF simulation scale; seed 5,6 K = 30: categories sum to K; fixed - broken = metric difference; equal background,                 0,             1e-10,TRUE,
+2 TF simulation scale; seed 5,6 K = 30: correlation-only counts vs topk_expected() of 01_poc,                 0,             1e-10,TRUE,
+2 TF simulation scale; seed 5,6 K = 60: counts of correlation-only and two-stage are identical,                 0,             1e-10,TRUE,correlation 15/11/34; regression 11/ 5/44; two_stage 15/11/34
+2 TF simulation scale; seed 5,6 K = 60: categories sum to K; fixed - broken = metric difference; equal background,                 0,             1e-10,TRUE,
+2 TF simulation scale; seed 5,6 K = 60: correlation-only counts vs topk_expected() of 01_poc,                 0,             1e-10,TRUE,
+3 TF swap example,1 E: matrix vs loop,2.2204460492503131e-16,             1e-10,TRUE,
+3 TF swap example,2 C: matrix vs cor() gene by gene,4.4408920985006262e-16,             1e-10,TRUE,
+3 TF swap example,3 RE: matrix vs cor(t(E)),2.2204460492503131e-16,             1e-10,TRUE,
+3 TF swap example,3 RE: condition number vs eigenvalue ratio,2.6177890264845775e-15,             1e-10,TRUE,condition number 19
+3 TF swap example,4 B: matrix vs lm() gene by gene,7.2843486477353756e-16,             1e-10,TRUE,
+3 TF swap example,8 RE vs hand-computed,2.2204460492503131e-16,             1e-10,TRUE,
+3 TF swap example,8 C of the mixed candidate vs hand-computed (0.9 * 1.4 / sqrt(2); 0.8; 0.6),3.3306690738754696e-16,             1e-10,TRUE,
+3 TF swap example,8 B of the mixed candidate vs hand-computed (0; 0.8; 0.6),3.3306690738754696e-16,             1e-10,TRUE,
+3 TF swap example,10 the mixed candidate goes to TF1 by correlation and to TF2 by regression; pure hidden targets keep their TF,                 0,             1e-10,TRUE,mix: C = (0.8910; 0.8000; 0.6000); B = (-0.0000; 0.8000; 0.6000)
+condition independent,11 population correlation matrix is positive definite,                 0,             1e-10,TRUE,eigenvalues 1.0000; 1.0000; 1.0000; determinant 1; condition number 1
+condition equicorrelated,11 population correlation matrix is positive definite,                 0,             1e-10,TRUE,eigenvalues 2.0000; 0.5000; 0.5000; determinant 0.5; condition number 4
+condition asymmetric,11 population correlation matrix is positive definite,                 0,             1e-10,TRUE,eigenvalues 2.0410; 0.8219; 0.1371; determinant 0.23; condition number 14.89
+generator vs 01_poc,12 2-TF generator reproduces the committed n_iter = 1 AUPRC and activity correlation of 01_poc,1.1102230246251565e-16,             1e-10,TRUE,180 seed x TF x condition values compared
